@@ -1,4 +1,5 @@
 const express = require("express");
+require("dotenv").config();
 const mongoose = require("mongoose");
 
 const PORT = 3007;
@@ -9,7 +10,7 @@ server.use(express.urlencoded({ extended: true }));
 server.use(express.json());
 
 // ✅ Connect to MongoDB
-mongoose.connect("mongodb+srv://Banks:0249408234@cluster0.rhxgt9d.mongodb.net/bankDB?retryWrites=true&w=majority")
+mongoose.connect(process.env.MONGO_URI)
   .then(() => {
     console.log("✅ Connected to MongoDB!");
 
